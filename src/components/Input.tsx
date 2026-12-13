@@ -1,20 +1,30 @@
 import type { Task } from "../types/task"
 import { useState, type Dispatch, type SetStateAction } from 'react';
+import { MAX_TASKS_COUNT } from "../constants/const";
 
-export function Input({ tasks, setTasks }: {tasks: Task[], setTasks: Dispatch<SetStateAction<Task[]>>}) {
+export function Input({ setTasks }: { tasks: Task[], setTasks: Dispatch<SetStateAction<Task[]>> }) {
 
     const [title, setTitle] = useState<string>('')
 
     function addTestTask() {
-        if (!title.trim()) { setTitle(''); return }
-        const newTask: Task = {
-            id: tasks.length > 0 ? Math.max(...tasks.map(t => t.id)) + 1 : 1,
-            title: title,
-            completed: false,
-            priority: 'high'
-        }
 
-        setTasks((prevTasks) => [...prevTasks, newTask]);
+        if (!title.trim()) { setTitle(''); return }
+
+
+        setTasks((prevTasks) => {
+            if (prevTasks.length >= MAX_TASKS_COUNT) return prevTasks;
+
+            const newTask: Task = {
+                id: prevTasks.length > 0 ? Math.max(...prevTasks.map((t) => t.id)) + 1 : 1,
+                title: title,
+                completed: false,
+                priority: 'high'
+            }
+
+            return [...prevTasks, newTask]
+
+        });
+
         setTitle('')
     }
 
@@ -24,6 +34,6 @@ export function Input({ tasks, setTasks }: {tasks: Task[], setTasks: Dispatch<Se
             placeholder="Введите название задачи..."
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-        /><button onClick={addTestTask}>Добавить тестовую задачу</button>
+        /><button onClick={addTestTask}>Добавить задачу</button>
     </>
 }
