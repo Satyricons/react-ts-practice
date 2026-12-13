@@ -1,27 +1,21 @@
-// import { useState } from 'react'
 import './App.css'
+import { useState } from 'react'
+import { INITIAL_TASKS} from './constants/const'
 import type { Task } from './types/task'
+import { Tasks } from './components/Tasks'
+import { Input } from './components/Input'
+import { Count } from './components/Count'
 
-function Profile() {
-  return (
-    <img
-      src="https://i.imgur.com/MK3eW3Am.jpg"
-      alt="Кэтрин Джонсон"
-    />
-  )
-}
 
 function App() {
-  // const [count, setCount] = useState(0)
-  const tasks: Task[] = [{ id: 1, title: "test", completed: false, priority: 'low' }]
+  const [tasks, setTasks] = useState<Task[]>(INITIAL_TASKS);
+
   return (
     <>
-      <ul>
-        {tasks.map(({ id, title, completed, priority }) => 
-           <li key={id}>{id} {title} {completed ? "Выполнено" : "Не выполнено"} {priority}</li>
-        )}
-      </ul>
-      <Profile/>
+      <Count tasks={tasks} />
+      <Tasks tasks={tasks} />
+      <Input tasks={tasks} setTasks={setTasks}
+      />
     </>
   )
 }
