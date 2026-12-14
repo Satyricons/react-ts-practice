@@ -17,13 +17,14 @@ function App() {
     <>
       <nav>
         <NavLink to="/" end>Активные задачи</NavLink>
-        <NavLink to="/archive">Архив</NavLink>
+        {completedTasks.length > 0 && <NavLink to="/archive">Архив</NavLink>}
       </nav>
+
       <Count tasks={tasks} />
 
       <Routes>
-        <Route path="/" element={<ActivePage activeTasks={activeTasks} setTasks={setTasks}/>} />
-        <Route path="/archive" element={<ArchivePage completedTasks={completedTasks} setTasks={setTasks}/>} />
+        <Route path="/" element={<ActivePage activeTasks={activeTasks} setTasks={setTasks} />} />
+        <Route path="/archive" element={<ArchivePage completedTasks={completedTasks} setTasks={setTasks} />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </>

@@ -4,10 +4,11 @@ import { Input } from "./Input";
 import { Tasks } from "./Tasks";
 
 export function ActivePage({ activeTasks, setTasks }: { activeTasks: Task[], setTasks: Dispatch<SetStateAction<Task[]>> }) {
-    
-    if (activeTasks.length <= 0) {
-        return <p>Активных задач нет</p>;
-    }
 
-    return <><Tasks tasks={activeTasks} setTasks={setTasks} /><Input setTasks={setTasks} /></>
+    return <>
+        {activeTasks.length === 0 ? <p>Активных задач нет</p> : <Tasks tasks={activeTasks} setTasks={setTasks} />}
+        <Input setTasks={setTasks} />
+    </>
+
 }
+
