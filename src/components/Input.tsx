@@ -2,7 +2,7 @@ import type { Task } from "../types/task"
 import { useState, type Dispatch, type SetStateAction } from 'react';
 import { MAX_TASKS_COUNT } from "../constants/const";
 
-export function Input({ setTasks }: { tasks: Task[], setTasks: Dispatch<SetStateAction<Task[]>> }) {
+export function Input({ setTasks }: { setTasks: Dispatch<SetStateAction<Task[]>> }) {
 
     const [title, setTitle] = useState<string>('')
 
@@ -10,8 +10,8 @@ export function Input({ setTasks }: { tasks: Task[], setTasks: Dispatch<SetState
 
         if (!title.trim()) { setTitle(''); return }
 
-
         setTasks((prevTasks) => {
+            
             if (prevTasks.length >= MAX_TASKS_COUNT) return prevTasks;
 
             const newTask: Task = {
@@ -22,7 +22,6 @@ export function Input({ setTasks }: { tasks: Task[], setTasks: Dispatch<SetState
             }
 
             return [...prevTasks, newTask]
-
         });
 
         setTitle('')

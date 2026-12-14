@@ -9,3 +9,14 @@
     flex-direction: column;
     box-sizing: border-box;   
   }
+  nav a {
+  margin-right: 16px;
+  text-decoration: none;
+  color: gray;
+}
+
+nav a.active {
+  color: black;
+  font-weight: bold;
+  text-decoration: underline;
+}
