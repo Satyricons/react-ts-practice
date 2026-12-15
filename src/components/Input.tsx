@@ -33,6 +33,6 @@ export function Input({ setTasks }: { setTasks: Dispatch<SetStateAction<Task[]>>
             placeholder="Введите название задачи..."
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-        /><button onClick={addTestTask}>Добавить задачу</button>
+        /><button className="addTaskButton" onClick={addTestTask}>Добавить задачу</button>
     </>
 }

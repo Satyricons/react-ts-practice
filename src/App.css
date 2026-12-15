@@ -1,15 +1,16 @@
 #root {
-    width: 1126px;
-    max-width: 100%;
-    margin: 0 auto;
-    text-align: start;
-    border-inline: 1px solid var(--border);
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    box-sizing: border-box;   
-  }
-  nav a {
+  width: 1126px;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: start;
+  border-inline: 1px solid var(--border);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+nav a {
   margin-right: 16px;
   text-decoration: none;
   color: gray;
@@ -19,4 +20,50 @@ nav a.active {
   color: black;
   font-weight: bold;
   text-decoration: underline;
+}
+
+.edit {
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+ul > li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background-color: #fafafa;
+}
+
+/* Растягиваем название задачи (второй span), чтобы статус, приоритет и карандаш прижались вправо */
+ul > li span:nth-child(2) {
+  flex: 1;
+  font-weight: 500;
+}
+
+/* Делаем статус (третий span) похожим на кликабельный бейдж */
+ul > li span:nth-child(3) {
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background-color: #eef2ff;
+  color: #4f46e5;
+  font-size: 14px;
+}
+
+/* Приоритет (четвертый span) */
+ul > li span:nth-child(4) {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #666;
 }

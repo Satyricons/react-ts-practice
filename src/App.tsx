@@ -6,6 +6,7 @@ import { Count } from './components/Count'
 import { Route, NavLink, Routes, Navigate } from 'react-router-dom'
 import { ArchivePage } from './components/ArchivePage'
 import { ActivePage } from './components/ActivePage'
+import { TaskDetailsPage } from './components/TaskDetailsPage'
 
 
 function App() {
@@ -25,6 +26,7 @@ function App() {
       <Routes>
         <Route path="/" element={<ActivePage activeTasks={activeTasks} setTasks={setTasks} />} />
         <Route path="/archive" element={<ArchivePage completedTasks={completedTasks} setTasks={setTasks} />} />
+        <Route path="/task/:id" element={<TaskDetailsPage tasks={tasks} setTasks={setTasks} />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </>

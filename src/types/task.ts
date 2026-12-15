@@ -1,6 +1,6 @@
-export type Priority= 'low' | 'medium' | 'high';
+export type Priority = 'low' | 'medium' | 'high';
 
-export interface Task{
+export interface Task {
     id: number,
     title: string,
     completed: boolean,
