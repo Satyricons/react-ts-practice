@@ -9,8 +9,7 @@ export function ActivePage({ activeTasks, setTasks }: { activeTasks: Task[], set
 
     const [searchParams, setSearchParams] = useSearchParams();
     const currentPriority = searchParams.get('priority') ?? 'all'
-
-
+    const filteredTasks = currentPriority==='all'? activeTasks: activeTasks.filter(element=>element.priority===currentPriority)
 
     return <>
         <select value={currentPriority} onChange={(e) => setSearchParams({ priority: e.target.value })}>
@@ -21,7 +20,7 @@ export function ActivePage({ activeTasks, setTasks }: { activeTasks: Task[], set
             })}
         </select>
 
-        {activeTasks.length === 0 ? <p>Активных задач нет</p> : <Tasks tasks={activeTasks} setTasks={setTasks} />}
+        {filteredTasks.length === 0 ? <p>Активных задач нет</p> : <Tasks tasks={filteredTasks} setTasks={setTasks} />}
         <Input setTasks={setTasks} />
     </>
 
