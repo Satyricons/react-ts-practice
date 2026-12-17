@@ -67,3 +67,8 @@ ul > li span:nth-child(4) {
   text-transform: uppercase;
   color: #666;
 }
+
+header {
+  display: flex;
+  justify-content: space-between;
+}

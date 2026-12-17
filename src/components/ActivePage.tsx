@@ -15,9 +15,11 @@ export function ActivePage({ activeTasks, setTasks }: { activeTasks: Task[], set
         <select value={currentPriority} onChange={(e) => setSearchParams({ priority: e.target.value })}>
 
             <option value={'all'} key={'all'}>all</option>
+
             {PRIORITIES.map((element) => {
                 return <option value={element} key={element}>{element}</option>
             })}
+            
         </select>
 
         {filteredTasks.length === 0 ? <p>Активных задач нет</p> : <Tasks tasks={filteredTasks} setTasks={setTasks} />}
