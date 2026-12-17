@@ -19,7 +19,7 @@ function App() {
       <Route element={<Layout completedTasks={completedTasks} tasks={tasks} />}>
         <Route path="/" element={<ActivePage activeTasks={activeTasks} setTasks={setTasks} />} />
         <Route path="/archive" element={<ArchivePage completedTasks={completedTasks} setTasks={setTasks} />} />
-      </Route>
+      </Route>      
 
       <Route path="/task/:id" element={<TaskDetailsPage tasks={tasks} setTasks={setTasks} />} />
       <Route path="*" element={<Navigate to="/" replace />} />

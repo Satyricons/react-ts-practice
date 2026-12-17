@@ -6,7 +6,7 @@ export function Input({ setTasks }: { setTasks: Dispatch<SetStateAction<Task[]>>
 
     const [title, setTitle] = useState<string>('')
 
-    function addTestTask() {
+    function addTask() {
 
         if (!title.trim()) { setTitle(''); return }
 
@@ -27,12 +27,18 @@ export function Input({ setTasks }: { setTasks: Dispatch<SetStateAction<Task[]>>
         setTitle('')
     }
 
+
+   
+
     return <>
-        <input
+        {/* <input
             type="text"
             placeholder="Введите название задачи..."
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-        /><button className="addTaskButton" onClick={addTestTask}>Добавить задачу</button>
+        /> */}
+        
+        <button className="addTaskButton" onClick={addTask}>➕</button>
+        
     </>
 }

@@ -23,7 +23,7 @@ export function ActivePage({ activeTasks, setTasks }: { activeTasks: Task[], set
         </select>
 
         {filteredTasks.length === 0 ? <p>Активных задач нет</p> : <Tasks tasks={filteredTasks} setTasks={setTasks} />}
-        <Input setTasks={setTasks} />
+        <Input setTasks={setTasks}/>
     </>
 
 }

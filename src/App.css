@@ -1,74 +1,144 @@
+/* Общий фон страницы как у канбан-доски */
+body {
+  background-color: #f4f5f7;
+  color: #172b4d;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  margin: 0;
+}
+
 #root {
-  width: 1126px;
+  width: 680px; /* Компактная ширина колонки задач */
   max-width: 100%;
-  margin: 0 auto;
+  margin: 24px auto;
+  padding: 20px;
   text-align: start;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
+  gap: 16px;
+}
+
+/* Навигация и шапка */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #dfe1e6;
 }
 
 nav a {
   margin-right: 16px;
   text-decoration: none;
-  color: gray;
+  color: #5e6c84;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 6px;
 }
 
 nav a.active {
-  color: black;
-  font-weight: bold;
-  text-decoration: underline;
+  color: #0052cc;
+  background-color: #deebff;
+  font-weight: 600;
 }
 
-.edit {
-  cursor: pointer;
-}
-
-ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+/* Карточка задачи (как на референсе) */
+.tasks {
   display: flex;
   flex-direction: column;
+  gap: 12px;
+  background-color: #ffffff;
+  border: 1px solid #e1e4e8;
+  border-radius: 8px;
+  padding: 14px 16px;
+  box-shadow: 0 1px 3px rgba(9, 30, 66, 0.08);
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.tasks:hover {
+  box-shadow: 0 4px 8px rgba(9, 30, 66, 0.12);
+}
+
+/* Верхняя строка: номер + заголовок */
+.task_content {
+  display: flex;
+  align-items: baseline;
   gap: 8px;
 }
 
-ul > li {
+.task_id {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b778c;
+}
+
+.task_id::before {
+  content: '#';
+}
+
+.task_title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #172b4d;
+  line-height: 1.4;
+}
+
+/* Нижняя строка: бейджи статуса, приоритета и кнопка редактирования */
+.task_option {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  background-color: #fafafa;
+  gap: 8px;
 }
 
-/* Растягиваем название задачи (второй span), чтобы статус, приоритет и карандаш прижались вправо */
-ul > li span:nth-child(2) {
-  flex: 1;
-  font-weight: 500;
-}
-
-/* Делаем статус (третий span) похожим на кликабельный бейдж */
-ul > li span:nth-child(3) {
-  cursor: pointer;
-  padding: 4px 8px;
-  border-radius: 6px;
-  background-color: #eef2ff;
-  color: #4f46e5;
-  font-size: 14px;
-}
-
-/* Приоритет (четвертый span) */
-ul > li span:nth-child(4) {
+/* Общий стиль пилюль (бейджей) как Low / High на скриншоте */
+.task_completed,
+.task_priority {
   font-size: 12px;
-  text-transform: uppercase;
-  color: #666;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 12px;
+  text-transform: capitalize;
 }
 
-header {
-  display: flex;
-  justify-content: space-between;
+/* Кликабельный бейдж статуса */
+.task_completed {
+  cursor: pointer;
+  background-color: #e9f2ff;
+  color: #0052cc;
+  transition: background-color 0.15s ease;
+}
+
+.task_completed:hover {
+  background-color: #cce0ff;
+}
+
+/* Цвета приоритетов (как на референсе) */
+.priority_low {
+  background-color: #61bd4f;
+  color: #ffffff;
+}
+
+.priority_medium {
+  background-color: #f2d600;
+  color: #172b4d;
+}
+
+.priority_high {
+  background-color: #eb5a46;
+  color: #ffffff;
+}
+
+/* Иконка редактирования прижата к правому краю карточки */
+.task_edit {
+  margin-left: auto;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 4px;
+  opacity: 0.7;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.task_edit:hover {
+  opacity: 1;
+  background-color: #f4f5f7;
 }
