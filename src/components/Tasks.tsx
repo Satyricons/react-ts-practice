@@ -1,9 +1,11 @@
-import type { Dispatch, SetStateAction } from "react";
+import { useState, type Dispatch, type SetStateAction } from "react";
 import type { Task } from "../types/task";
 import { useNavigate } from "react-router-dom";
 
 export function Tasks({ tasks, setTasks }: { tasks: Task[]; setTasks: Dispatch<SetStateAction<Task[]>> }) {
+
   const navigate = useNavigate();
+  const [expandedId, setExpandedId] = useState<number | null>(null)
 
   function toggleTask(id: number, completed: boolean) {
     setTasks((prevTasks) => {
@@ -18,11 +20,18 @@ export function Tasks({ tasks, setTasks }: { tasks: Task[]; setTasks: Dispatch<S
     }
   }
 
+  function handleToggleExpand(id: number) {
+    setExpandedId(expandedId === id ? null : id)
+
+  }
+
   return (
     <>
-      {tasks.map(({ id, title, completed, priority }) => (
+      {tasks.map(({ id, title, description, completed, priority }) => (
         <div className="tasks" key={id}>
-          <div className="task_content">
+
+
+          <div className="task_content" onClick={() => handleToggleExpand(id)}>
             <div className="task_id">{id}</div>
             <div className="task_title">{title}</div>
           </div>
@@ -38,6 +47,10 @@ export function Tasks({ tasks, setTasks }: { tasks: Task[]; setTasks: Dispatch<S
               ✏️
             </div>
           </div>
+
+          {expandedId === id && description && <div className="task_description">{description}</div>}
+
+
         </div>
       ))}
     </>
