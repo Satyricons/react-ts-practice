@@ -9,11 +9,13 @@ import { TaskDetailsPage } from './components/TaskDetailsPage';
 import { Layout } from './components/Layout';
 
 function App() {
+
   const [tasks, setTasks] = useState<Task[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+
     const controller = new AbortController();
 
     async function fetchTasks() {
@@ -29,9 +31,13 @@ function App() {
           return;
         }
         setError(err instanceof Error ? err.message : 'Неизвестная ошибка');
+
       } finally {
-        setIsLoading(false);
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
       }
+
     }
 
     fetchTasks();
@@ -47,13 +53,15 @@ function App() {
 
   return (
     <Routes>
-      <Route element={<Layout completedTasks={completedTasks} tasks={tasks} />}>
+      
+      <Route element={<Layout completedTasks={completedTasks} tasks={tasks} setTasks={setTasks}/>}>
         <Route path="/" element={<ActivePage activeTasks={activeTasks} setTasks={setTasks} />} />
         <Route path="/archive" element={<ArchivePage completedTasks={completedTasks} setTasks={setTasks} />} />
       </Route>
 
       <Route path="/task/:id" element={<TaskDetailsPage tasks={tasks} setTasks={setTasks} />} />
       <Route path="*" element={<Navigate to="/" replace />} />
+
     </Routes>
   );
 }

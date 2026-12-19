@@ -1,6 +1,6 @@
 import type { Priority, Task } from "../types/task"
 import { useState, type Dispatch, type FormEvent, type SetStateAction } from 'react';
-import { MAX_TASKS_COUNT, PRIORITIES } from "../constants/const";
+import { PRIORITIES } from "../constants/const";
 
 export function Input({ setTasks }: { setTasks: Dispatch<SetStateAction<Task[]>> }) {
 
@@ -19,8 +19,6 @@ export function Input({ setTasks }: { setTasks: Dispatch<SetStateAction<Task[]>>
         if (!title.trim()) { setTitle(''); return }
 
         setTasks((prevTasks) => {
-
-            if (prevTasks.length >= MAX_TASKS_COUNT) return prevTasks;
 
             const newTask: Task = {
                 id: prevTasks.length > 0 ? Math.max(...prevTasks.map((t) => t.id)) + 1 : 1,
