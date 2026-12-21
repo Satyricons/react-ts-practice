@@ -14,5 +14,5 @@ export function ArchivePage({
     return <Navigate to="/" replace />;
   }
 
-  return <Tasks tasks={completedTasks} setTasks={setTasks} />;
+  return <Tasks tasks={completedTasks} setTasks={setTasks} canEdit={false} />;
 }

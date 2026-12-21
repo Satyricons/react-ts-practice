@@ -5,9 +5,11 @@ import { useLocation, useNavigate } from "react-router-dom";
 export function Tasks({
   tasks,
   setTasks,
+  canEdit = true,
 }: {
   tasks: Task[];
   setTasks: Dispatch<SetStateAction<Task[]>>;
+  canEdit?: boolean;
 }) {
   const navigate = useNavigate();
   const [expandedId, setExpandedId] = useState<number | null>(null);
@@ -49,6 +51,7 @@ export function Tasks({
             </button>
             <div className={`task_priority priority_${priority}`}>{priority}</div>
             <button
+              disabled={!canEdit}
               type="button"
               className="task_edit"
               aria-label={`Редактировать задачу ${id}`}
