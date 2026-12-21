@@ -24,7 +24,6 @@ function App() {
 
   useEffect(() => {
     if (!isKnownRoute) {
-      setIsLoading(false);
       return;
     }
     const controller = new AbortController();
@@ -52,7 +51,7 @@ function App() {
     fetchTasks();
 
     return () => controller.abort();
-  }, []);
+  }, [isKnownRoute]);
 
   const activeTasks = tasks.filter((task) => !task.completed);
   const completedTasks = tasks.filter((task) => task.completed);
