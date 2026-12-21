@@ -2,7 +2,7 @@
 body {
   background-color: #f4f5f7;
   color: #172b4d;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   margin: 0;
 }
 
@@ -53,7 +53,9 @@ nav a.active {
   border-radius: 8px;
   padding: 14px 16px;
   box-shadow: 0 1px 3px rgba(9, 30, 66, 0.08);
-  transition: box-shadow 0.15s ease, transform 0.15s ease;
+  transition:
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
 }
 
 .tasks:hover {
@@ -74,7 +76,7 @@ nav a.active {
 }
 
 .task_id::before {
-  content: '#';
+  content: "#";
 }
 
 .task_title {
@@ -136,14 +138,15 @@ nav a.active {
   padding: 4px 6px;
   border-radius: 4px;
   opacity: 0.7;
-  transition: opacity 0.15s ease, background-color 0.15s ease;
+  transition:
+    opacity 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .task_edit:hover {
   opacity: 1;
   background-color: #f4f5f7;
 }
-
 
 /* Широкая кнопка открытия формы внизу колонки (как в Trello) */
 .addTaskButton {
@@ -155,7 +158,9 @@ nav a.active {
   color: #5e6c84;
   font-size: 16px;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .addTaskButton:hover {
@@ -192,7 +197,9 @@ nav a.active {
   border-radius: 6px;
   padding: 8px 12px;
   outline: none;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .task_form input {
@@ -251,7 +258,9 @@ nav a.active {
   padding: 8px 10px;
   font-size: 16px;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .btn_cancel:hover {
@@ -310,7 +319,9 @@ nav a.active {
   border-radius: 6px;
   padding: 10px 12px;
   outline: none;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .editTask select {
@@ -386,7 +397,9 @@ nav a.active {
   text-transform: capitalize;
   box-shadow: 0 1px 2px rgba(9, 30, 66, 0.05);
   outline: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .filter_select:hover {
@@ -479,7 +492,106 @@ nav a.active {
   }
 }
 
-/* ===== Base ===== */
+.buttonPaginated {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+/* Сброс стандартных стилей кнопки для заголовка карточки */
+.task_content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.task_content:hover .task_title {
+  color: #2563eb;
+}
+
+/* Кнопка статуса и редактирования */
+.task_completed,
+.task_edit {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Кнопка сохранения в шапке */
+.loadData {
+  background: transparent;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.loadData:hover {
+  background-color: #f3f4f6;
+  border-color: #9ca3af;
+}
+
+/* Поле поиска в панели фильтров */
+.filter_bar input[type="search"] {
+  padding: 6px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 14px;
+  min-width: 220px;
+}
+
+.filter_bar input[type="search"]:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+/* Панель пагинации */
+.buttonPaginated {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: 14px;
+  color: #374151;
+}
+
+.buttonPaginated button {
+  padding: 6px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background-color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.buttonPaginated button:hover:not(:disabled) {
+  background-color: #f3f4f6;
+  border-color: #9ca3af;
+}
+
+.buttonPaginated button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ===== 404 ===== */
 .not-found {
   position: relative;
   min-height: 100vh;
@@ -488,7 +600,7 @@ nav a.active {
   justify-content: center;
   background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
   color: #fff;
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
   overflow: hidden;
   padding: 2rem;
   box-sizing: border-box;
@@ -514,8 +626,12 @@ nav a.active {
 }
 
 @keyframes twinkle {
-  from { opacity: 0.3; }
-  to { opacity: 0.8; }
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 0.8;
+  }
 }
 
 /* ===== Content ===== */
@@ -572,26 +688,55 @@ nav a.active {
 }
 
 @keyframes glitch-1 {
-  0% { transform: translate(0); }
-  20% { transform: translate(-3px, 2px); }
-  40% { transform: translate(-3px, -2px); }
-  60% { transform: translate(3px, 2px); }
-  80% { transform: translate(3px, -2px); }
-  100% { transform: translate(0); }
+  0% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(-3px, 2px);
+  }
+  40% {
+    transform: translate(-3px, -2px);
+  }
+  60% {
+    transform: translate(3px, 2px);
+  }
+  80% {
+    transform: translate(3px, -2px);
+  }
+  100% {
+    transform: translate(0);
+  }
 }
 
 @keyframes glitch-2 {
-  0% { transform: translate(0); }
-  20% { transform: translate(3px, -2px); }
-  40% { transform: translate(3px, 2px); }
-  60% { transform: translate(-3px, -2px); }
-  80% { transform: translate(-3px, 2px); }
-  100% { transform: translate(0); }
+  0% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(3px, -2px);
+  }
+  40% {
+    transform: translate(3px, 2px);
+  }
+  60% {
+    transform: translate(-3px, -2px);
+  }
+  80% {
+    transform: translate(-3px, 2px);
+  }
+  100% {
+    transform: translate(0);
+  }
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-15px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
 }
 
 /* ===== Планета и спутник ===== */
@@ -614,8 +759,13 @@ nav a.active {
 }
 
 @keyframes pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.08); }
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
 }
 
 .not-found__orbit {
@@ -627,8 +777,12 @@ nav a.active {
 }
 
 @keyframes orbit {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .not-found__satellite {
@@ -640,7 +794,9 @@ nav a.active {
   margin-left: -5px;
   border-radius: 50%;
   background: #00fff9;
-  box-shadow: 0 0 12px #00fff9, 0 0 24px rgba(0, 255, 249, 0.5);
+  box-shadow:
+    0 0 12px #00fff9,
+    0 0 24px rgba(0, 255, 249, 0.5);
 }
 
 /* ===== Тексты ===== */
@@ -682,7 +838,10 @@ nav a.active {
   text-decoration: none;
   cursor: pointer;
   border: 2px solid transparent;
-  transition: transform 0.2s ease, box-shadow 0.3s ease, background 0.3s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
 }
 
 .not-found__btn:active {
@@ -723,7 +882,7 @@ nav a.active {
   background: rgba(255, 255, 255, 0.08);
   padding: 0.2rem 0.5rem;
   border-radius: 6px;
-  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-family: "SF Mono", "Fira Code", monospace;
   color: #a5b4fc;
 }
 

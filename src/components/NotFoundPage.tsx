@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from 'react';
-
+import React, { useEffect, useState } from "react";
 
 const NotFoundPage: React.FC = () => {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
@@ -11,8 +10,8 @@ const NotFoundPage: React.FC = () => {
       setMousePos({ x, y });
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
 
   return (
@@ -39,8 +38,7 @@ const NotFoundPage: React.FC = () => {
 
         <h2 className="not-found__title">Страница потерялась в космосе</h2>
         <p className="not-found__subtitle">
-          Похоже, вы свернули не туда. Эта страница либо удалена,
-          либо никогда не существовала.
+          Похоже, вы свернули не туда. Эта страница либо удалена, либо никогда не существовала.
         </p>
 
         <div className="not-found__actions">

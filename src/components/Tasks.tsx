@@ -1,57 +1,68 @@
 import { useState, type Dispatch, type SetStateAction } from "react";
 import type { Task } from "../types/task";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
-export function Tasks({ tasks, setTasks, paginatedTasks }: { tasks: Task[]; setTasks: Dispatch<SetStateAction<Task[]>>, paginatedTasks: Task[] }) {
-
+export function Tasks({
+  tasks,
+  setTasks,
+}: {
+  tasks: Task[];
+  setTasks: Dispatch<SetStateAction<Task[]>>;
+}) {
   const navigate = useNavigate();
-  const [expandedId, setExpandedId] = useState<number | null>(null)
+  const [expandedId, setExpandedId] = useState<number | null>(null);
+  const location = useLocation();
 
   function toggleTask(id: number, completed: boolean) {
     setTasks((prevTasks) => {
       return prevTasks.map((task) =>
-        task.id === id ? { ...task, completed: !task.completed } : task
+        task.id === id ? { ...task, completed: !task.completed } : task,
       );
     });
 
     /* Переход после выполнения задачи в Архив: */
     if (!completed) {
-      navigate('/archive');
+      navigate("/archive");
     }
   }
 
   function handleToggleExpand(id: number) {
-    setExpandedId(expandedId === id ? null : id)
+    setExpandedId(expandedId === id ? null : id);
   }
 
   return (
     <>
       {tasks.map(({ id, title, description, completed, priority }) => (
         <div className="tasks" key={id}>
-
-
-          <div className="task_content" onClick={() => handleToggleExpand(id)}>
+          <button type="button" className="task_content" onClick={() => handleToggleExpand(id)}>
             <div className="task_id">{id}</div>
             <div className="task_title">{title}</div>
-          </div>
+          </button>
 
           <div className="task_option">
-            <div className="task_completed" onClick={() => toggleTask(id, completed)}>
+            <button
+              type="button"
+              className="task_completed"
+              onClick={() => toggleTask(id, completed)}
+            >
               {completed ? "Выполнено" : "Не выполнено"}
-            </div>
-            <div className={`task_priority priority_${priority}`}>
-              {priority}
-            </div>
-            <div className="task_edit" onClick={() => navigate(`/task/${id}`)}>
+            </button>
+            <div className={`task_priority priority_${priority}`}>{priority}</div>
+            <button
+              type="button"
+              className="task_edit"
+              aria-label={`Редактировать задачу ${id}`}
+              onClick={() => navigate({ pathname: `/task/${id}`, search: location.search })}
+            >
               ✏️
-            </div>
+            </button>
           </div>
 
-          {expandedId === id && description && <div className="task_description">{description}</div>}
-
+          {expandedId === id && description && (
+            <div className="task_description">{description}</div>
+          )}
         </div>
       ))}
-      <p>Назад{'<- ->'}Вперед</p>
     </>
   );
 }

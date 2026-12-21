@@ -1,82 +1,267 @@
 import type { Task, Priority } from "../types/task";
 
-export const API_URL = "https://script.google.com/macros/s/AKfycbyZsn5EnA_GIU3HFNn5VxwE38IgmoCAWfbwNzrh92xMZSrBVAQw4vtHyURrUioL4ugM/exec";
+export const API_URL =
+  "https://script.google.com/macros/s/AKfycbyZsn5EnA_GIU3HFNn5VxwE38IgmoCAWfbwNzrh92xMZSrBVAQw4vtHyURrUioL4ugM/exec";
 
 export const EXPORT_DATA: Task[] = [
   {
     id: 1,
-    title: "Двойные фигурные скобки и деструктуризация в параметрах",
+    title: "Инициализация проекта на Vite + React + TypeScript",
     description:
-      "В src/App.tsx и src/components/Tasks.tsx разобрали разницу между .map((elem) => elem.id) и деструктуризацией .map(({ id }) => id), а также зачем в пропсах ({ tasks }: { tasks: Task[] }) первые скобки достают свойство (JS), а вторые описывают тип объекта (TS).",
+      "Развёрнута базовая структура SPA-приложения на Vite с шаблоном react-ts, настроены строгие правила компилятора в tsconfig.json и проверена локальная сборка.",
     completed: true,
-    priority: "medium",
+    priority: "high",
   },
   {
     id: 2,
-    title: "Работа useState<Task[]> и функциональное обновление без лишних пропсов",
+    title: "Проектирование контракта данных Task и Priority",
     description:
-      "В src/App.tsx и src/components/Input.tsx разобрали иммутабельное обновление массива через spread ([...prevTasks, newTask]), убрали избыточные состояния count и id, а вычисление нового id перенесли внутрь setTasks((prevTasks) => ...), избавившись от пропса tasks в Input.",
+      "В src/types/task.ts описаны строгие типы Priority ('low' | 'medium' | 'high') и интерфейс Task (id, title, description, completed, priority) без использования any.",
     completed: true,
     priority: "high",
   },
   {
     id: 3,
-    title: "NavLink с атрибутом end против обычного Link",
+    title: "Двойные фигурные скобки и деструктуризация в параметрах",
     description:
-      "В src/App.tsx и src/App.css выяснили, почему Link не умеет подсвечивать текущую вкладку, как NavLink добавляет класс .active и зачем нужен атрибут end на пути /, чтобы главная вкладка не подсвечивалась одновременно с /archive.",
+      "В src/App.tsx и src/components/Tasks.tsx разобрали разницу между .map((elem) => elem.id) и деструктуризацией .map(({ id }) => id), а также синтаксис пропсов ({ tasks }: { tasks: Task[] }).",
     completed: true,
     priority: "medium",
   },
   {
     id: 4,
-    title: "Программный переход useNavigate и редирект <Navigate replace />",
+    title: "Иммутабельное обновление useState<Task[]> без лишних пропсов",
     description:
-      "В src/App.tsx и src/components/ArchivePage.tsx разобрали, как флаг replace перезаписывает историю браузера и спасает от бесконечной петли при нажатии кнопки «Назад», а в src/components/Tasks.tsx применили useNavigate() для автоперехода в /archive при выполнении задачи.",
+      "В src/components/Input.tsx применили функциональное обновление setTasks((prevTasks) => [...prevTasks, newTask]), убрав избыточные состояния count и id из родителя.",
     completed: true,
     priority: "high",
   },
   {
     id: 5,
-    title: "Фильтрация через useSearchParams и контролируемый <select>",
+    title: "Контролируемая форма добавления задач и отправка по Enter",
     description:
-      "В src/components/ActivePage.tsx связали выпадающий список с URL (?priority=...) через e.target.value и setSearchParams, разобрали, почему у select в DevTools нет HTML-атрибута value и как value={currentPriority} сохраняет выбранный фильтр после F5.",
+      "В src/components/Input.tsx реализована раскрывающаяся форма с автофокусом, обработчиком onSubmit с FormEvent и очисткой полей после добавления.",
     completed: true,
-    priority: "high",
+    priority: "medium",
   },
   {
     id: 6,
-    title: "Динамический маршрут /task/:id и хук useParams",
+    title: "Навигация через NavLink с атрибутом end против обычного Link",
     description:
-      "В src/components/TaskDetailsPage.tsx выяснили, почему useParams возвращает объект (распаковка через { id }), привели строку к числу через Number(id), заменили поиск по индексу на .find() и убрали дублирующие useState, привязав input и select напрямую к task.title и task.priority.",
+      "В src/components/Layout.tsx заменили Link на NavLink для автоматической подсветки активной вкладки классом .active, добавив атрибут end на корневой маршрут /.",
     completed: true,
-    priority: "high",
+    priority: "medium",
   },
   {
     id: 7,
-    title: "Раскрывающаяся форма, отправка по Enter и поле description",
+    title: "Программная навигация useNavigate и редирект <Navigate replace />",
     description:
-      "В src/components/Input.tsx добавили состояние isOpen, автофокус, единый обработчик формы onSubmit с FormEvent (убрав ошибочную проверку e.key и дублирующий onClick), а также расширили интерфейс Task в src/types/task.ts полем description и стилизовали карточки в src/App.css.",
+      "Разобрали различия между императивным вызовом useNavigate() внутри обработчиков событий и декларативным <Navigate replace />, перезаписывающим History API.",
     completed: true,
-    priority: "medium",
+    priority: "high",
   },
   {
     id: 8,
     title: "Вложенные маршруты и общий каркас Layout с <Outlet />",
     description:
-      "Вынести верхнюю навигацию <nav> и счётчик <Count /> из src/App.tsx в отдельный компонент Layout.tsx с тегом <Outlet />, чтобы шапка отображалась только на / и /archive, а страница редактирования /task/:id открывалась без лишнего меню.",
+      "Вынесли верхнюю навигацию <nav>, счётчик задач и кнопку экспорта в компонент Layout.tsx с тегом <Outlet /> для рендера дочерних страниц.",
+    completed: true,
+    priority: "high",
+  },
+  {
+    id: 9,
+    title: "Архитектура Master-Detail через вложенный <Outlet /> в ActivePage",
+    description:
+      "Сделали маршрут task/:id дочерним внутри /, разместив левую панель списка (.master_pane) и правую карточку редактирования (.editTask) рядом друг с другом.",
+    completed: false,
+    priority: "high",
+  },
+  {
+    id: 10,
+    title: "Синхронизация номера страницы (?page=1) с URL через useSearchParams",
+    description:
+      "Реализовали нормализацию URL через useEffect с опцией { replace: true }, чтобы параметр ?page=1 всегда присутствовал при открытии главной страницы.",
+    completed: false,
+    priority: "high",
+  },
+  {
+    id: 11,
+    title: "Валидация невалидных параметров страницы (?page=abc, ?page=0, ?page=-3)",
+    description:
+      "Добавили проверку регулярным выражением /^\\d+$/ и Number(rawPage) >= 1, автоматически заменяя некорректные значения в URL на ?page=1 без засорения истории браузера.",
+    completed: false,
+    priority: "high",
+  },
+  {
+    id: 12,
+    title: "Обработка несуществующей страницы пагинации (?page=999)",
+    description:
+      "Реализовали проверку currentPage > totalPages при непустом списке задач с выводом сообщения об отсутствии страницы и ссылкой возврата на ?page=1.",
+    completed: false,
+    priority: "medium",
+  },
+  {
+    id: 13,
+    title: "Поисковая строка с хранением запроса в URL (?search=...)",
+    description:
+      "Убрали дублирование поискового запроса в useState, связав <input type='search'> напрямую с useSearchParams и сбрасывая страницу на page=1 при каждом изменении.",
+    completed: false,
+    priority: "high",
+  },
+  {
+    id: 14,
+    title: "Комбинированная фильтрация по приоритету (?priority=...) и поиску",
+    description:
+      "Объединили фильтрацию по селекту приоритета и регистронезависимому поиску по заголовку задачи с сохранением всех активных query-параметров через new URLSearchParams().",
+    completed: false,
+    priority: "medium",
+  },
+  {
+    id: 15,
+    title: "Клиентская пагинация списка задач и управление кнопками Назад/Вперёд",
+    description:
+      "Разбили отфильтрованный список на страницы по 4 элемента через .slice(), добавили блокировку кнопок на граничных страницах и отображение номера текущей страницы.",
+    completed: false,
+    priority: "medium",
+  },
+  {
+    id: 16,
+    title: "Сохранение query-параметров при открытии и закрытии деталей задачи",
+    description:
+      "Передали location.search при переходе в /task/:id и возврате на главную, чтобы выбранная страница (?page=2), поиск и фильтр не сбрасывались при работе с карточкой.",
+    completed: false,
+    priority: "high",
+  },
+  {
+    id: 17,
+    title: "Закрытие панели деталей по нажатию клавиши Escape",
+    description:
+      "Добавили в TaskDetailsPage подписку на событие keydown через useEffect с очисткой слушателя и программным переходом navigate({ pathname: '/', search: location.search }).",
+    completed: false,
+    priority: "medium",
+  },
+  {
+    id: 18,
+    title: "Замена небезопасного приведения типа as Priority на Type Guard",
+    description:
+      "Написали функцию-предикат isPriority(value: string): value is Priority для строгой проверки значений из <select> без использования оператора as.",
+    completed: false,
+    priority: "medium",
+  },
+  {
+    id: 19,
+    title: "Полноценная страница 404 (NotFoundPage) для неизвестных маршрутов",
+    description:
+      "Заменили редирект на главную в маршруте path='*' на компонент NotFoundPage с понятным сообщением и ссылкой возврата на /?page=1.",
+    completed: false,
+    priority: "high",
+  },
+  {
+    id: 20,
+    title: "Страница О проекте (AboutPage) с описанием архитектуры и стека",
+    description:
+      "Создали семантическую страницу /about внутри общего Layout с описанием принципа URL as Single Source of Truth и списка используемых технологий.",
     completed: false,
     priority: "low",
   },
   {
-    id: 9,
-    title: "Сохранение задач в localStorage через useEffect",
+    id: 21,
+    title: "Разработка REST API на Google Apps Script (doGet и doPost)",
     description:
-      "Добавить в src/App.tsx ленивую инициализацию useState из localStorage и синхронизацию через хук useEffect, чтобы созданные задачи, смена статусов и правки description не сбрасывались при перезагрузке страницы.",
+      "Настроили серверный скрипт в Google Sheets для отдачи массива задач в JSON по GET-запросу и перезаписи строк таблицы по POST-запросу без preflight CORS ошибок.",
+    completed: true,
+    priority: "high",
+  },
+  {
+    id: 22,
+    title: "Загрузка данных из Google Sheets с защитой через AbortController",
+    description:
+      "Реализовали fetch-запрос в useEffect с обработкой isLoading, error, отменой устаревшего запроса в cleanup и проверкой !controller.signal.aborted в блоке finally.",
+    completed: true,
+    priority: "high",
+  },
+  {
+    id: 23,
+    title: "Разбор двойного запуска useEffect в React.StrictMode",
+    description:
+      "Протестировали жизненный цикл Setup -> Cleanup -> Setup в режиме разработки и убедились, что первый дублирующий запрос корректно отменяется со статусом canceled.",
+    completed: true,
+    priority: "low",
+  },
+  {
+    id: 24,
+    title: "Экспорт шаблонных данных в Google Таблицу из компонента Layout",
+    description:
+      "Реализовали асинхронную отправку массива EXPORT_DATA методом POST на эндпоинт Google Apps Script с обновлением состояния приложения без перезагрузки страницы.",
+    completed: true,
+    priority: "medium",
+  },
+  {
+    id: 25,
+    title: "Автоматическая синхронизация изменений задач с Google Таблицей",
+    description:
+      "Настроить отправку обновлённого массива tasks на сервер при добавлении, редактировании или смене статуса задачи, чтобы изменения сохранялись после F5.",
     completed: false,
     priority: "high",
   },
+  {
+    id: 26,
+    title: "Добавление возможности удаления задачи из списка и таблицы",
+    description:
+      "Реализовать кнопку удаления карточки через иммутабельный метод .filter() с подтверждением и синхронизацией нового списка с бэкендом.",
+    completed: false,
+    priority: "low",
+  },
+  {
+    id: 27,
+    title: "Настройка SPA fallback для статического хостинга",
+    description:
+      "Добавить конфигурацию перенаправления всех вложенных маршрутов (/task/5, /archive, /about) на корневой index.html для корректной работы F5 на проде.",
+    completed: false,
+    priority: "medium",
+  },
+  {
+    id: 28,
+    title: "Настройка линтера Oxlint, форматтера Oxfmt и пре-коммит хуков Husky",
+    description:
+      "Установить и сконфигурировать Oxlint, Oxfmt и Husky для автоматической проверки стиля кода и отсутствия запрещённых конструкций перед каждым коммитом.",
+    completed: false,
+    priority: "high",
+  },
+  {
+    id: 29,
+    title: "Написание Unit-тестов роутинга и компонентов на Vitest + RTL",
+    description:
+      "Покрыть тестами с MemoryRouter и моками сети компоненты ActivePage, TaskDetailsPage и NotFoundPage до достижения метрик Statements >= 80%.",
+    completed: false,
+    priority: "high",
+  },
+  {
+    id: 30,
+    title: "Настройка E2E-тестирования на Playwright в папке e2e/",
+    description:
+      "Написать сквозные тесты для пагинации, поиска, открытия/закрытия деталей и страницы 404 с запуском против собранного билда через webServer.",
+    completed: false,
+    priority: "high",
+  },
+  {
+    id: 31,
+    title: "Ведение журнала архитектурных решений в CHANGELOG.md",
+    description:
+      "Зафиксировать хронологию выбора React Router, режима Declarative, схемы URL для пагинации и деталей, а также правила использования AI-помощника.",
+    completed: false,
+    priority: "medium",
+  },
+  {
+    id: 32,
+    title: "Подготовка к защите проекта и Live Coding сессии с ментором",
+    description:
+      "Повторить теорию History API, режимы React Router, стратегию URL as Single Source of Truth и отработать 5 типовых задач лайвкодинга.",
+    completed: false,
+    priority: "low",
+  },
 ];
 
-export const INITIAL_TASKS: Task[] =[];
+export const INITIAL_TASKS: Task[] = [];
 
 export const PRIORITIES: Priority[] = ["low", "medium", "high"];
