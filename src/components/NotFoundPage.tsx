@@ -1,6 +1,8 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 
-const NotFoundPage: React.FC = () => {
+export default function NotFoundPage() {
+  const navigate = useNavigate();
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
@@ -42,12 +44,13 @@ const NotFoundPage: React.FC = () => {
         </p>
 
         <div className="not-found__actions">
-          <a href="/" className="not-found__btn not-found__btn--primary">
+          <Link to="/?page=1" className="not-found__btn not-found__btn--primary">
             <span>🏠</span> На главную
-          </a>
+          </Link>
           <button
+            type="button"
             className="not-found__btn not-found__btn--ghost"
-            onClick={() => window.history.back()}
+            onClick={() => navigate(-1)}
           >
             <span>←</span> Назад
           </button>
@@ -61,6 +64,4 @@ const NotFoundPage: React.FC = () => {
       </div>
     </div>
   );
-};
-
-export default NotFoundPage;
+}
