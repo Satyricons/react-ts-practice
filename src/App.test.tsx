@@ -89,7 +89,7 @@ describe("App routing, filtering, pagination and details", () => {
     expect(screen.queryByText(/Редактирование задачи/i)).not.toBeInTheDocument();
   });
 
-  it("adds a new task, toggles completion to archive and navigates to About", async () => {
+  it("adds a new task, toggles completion to archive, searches archive and navigates to About", async () => {
     const user = userEvent.setup();
     mockFetch(activeMockTasks);
 
@@ -115,6 +115,13 @@ describe("App routing, filtering, pagination and details", () => {
     // Выполнение задачи и переход в Архив
     const statusButtons = screen.getAllByRole("button", { name: /Не выполнено/i });
     await user.click(statusButtons[0]);
+    expect(await screen.findByRole("button", { name: /Выполнено/i })).toBeInTheDocument();
+
+    // Проверка поиска и очистки в Архиве
+    const archiveSearch = screen.getByPlaceholderText(/Поиск в архиве/i);
+    await user.type(archiveSearch, "Несуществующая задача");
+    expect(screen.queryByRole("button", { name: /Выполнено/i })).not.toBeInTheDocument();
+    await user.clear(archiveSearch);
     expect(await screen.findByRole("button", { name: /Выполнено/i })).toBeInTheDocument();
 
     // Переход на страницу О проекте
