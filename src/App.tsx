@@ -1,5 +1,5 @@
 import "./App.css";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import { API_URL } from "./constants/const";
 import type { Task } from "./types/task";
 import { Route, Routes, useLocation } from "react-router-dom";
@@ -21,6 +21,38 @@ function App() {
     location.pathname === "/archive" ||
     location.pathname === "/about" ||
     /^\/task\/\d+$/.test(location.pathname);
+
+  //Сохраняем изменения (централизованная синхронизация через функцию-обёртку с debounce для ввода текста
+
+  const saveTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  function syncTasksWithSheet(nextTasks: Task[]) {
+    if (saveTimeoutRef.current) {
+      clearTimeout(saveTimeoutRef.current);
+    }
+
+    saveTimeoutRef.current = setTimeout(async () => {
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          body: JSON.stringify(nextTasks),
+        });
+        if (!response.ok) {
+          throw new Error(`Ошибка сохранения: ${response.status}`);
+        }
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Ошибка сохранения в таблицу");
+      }
+    }, 600);
+  }
+
+  const handleSetTasks: Dispatch<SetStateAction<Task[]>> = (action) => {
+    setTasks((prevTasks) => {
+      const nextTasks = typeof action === "function" ? action(prevTasks) : action;
+      syncTasksWithSheet(nextTasks);
+      return nextTasks;
+    });
+  };
 
   useEffect(() => {
     if (!isKnownRoute) {
@@ -53,6 +85,14 @@ function App() {
     return () => controller.abort();
   }, [isKnownRoute]);
 
+  useEffect(() => {
+    return () => {
+      if (saveTimeoutRef.current) {
+        clearTimeout(saveTimeoutRef.current);
+      }
+    };
+  }, []);
+
   const activeTasks = tasks.filter((task) => !task.completed);
   const completedTasks = tasks.filter((task) => task.completed);
 
@@ -61,13 +101,21 @@ function App() {
 
   return (
     <Routes>
-      <Route element={<Layout completedTasks={completedTasks} tasks={tasks} setTasks={setTasks} />}>
-        <Route path="/" element={<ActivePage activeTasks={activeTasks} setTasks={setTasks} />}>
-          <Route path="task/:id" element={<TaskDetailsPage tasks={tasks} setTasks={setTasks} />} />
+      <Route
+        element={<Layout completedTasks={completedTasks} tasks={tasks} setTasks={handleSetTasks} />}
+      >
+        <Route
+          path="/"
+          element={<ActivePage activeTasks={activeTasks} setTasks={handleSetTasks} />}
+        >
+          <Route
+            path="task/:id"
+            element={<TaskDetailsPage tasks={tasks} setTasks={handleSetTasks} />}
+          />
         </Route>
         <Route
           path="/archive"
-          element={<ArchivePage completedTasks={completedTasks} setTasks={setTasks} />}
+          element={<ArchivePage completedTasks={completedTasks} setTasks={handleSetTasks} />}
         />
         <Route path="/about" element={<AboutPage />} />
       </Route>

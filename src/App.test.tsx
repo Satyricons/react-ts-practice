@@ -7,12 +7,14 @@ import { EXPORT_DATA } from "./constants/const";
 
 const activeMockTasks = EXPORT_DATA.filter((task) => !task.completed);
 
-function mockFetchOnce(data: unknown, status = 200) {
-  vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
-    new Response(JSON.stringify(data), {
-      status,
-      headers: { "Content-Type": "application/json" },
-    }),
+function mockFetch(data: unknown, status = 200) {
+  vi.spyOn(globalThis, "fetch").mockImplementation(() =>
+    Promise.resolve(
+      new Response(JSON.stringify(data), {
+        status,
+        headers: { "Content-Type": "application/json" },
+      }),
+    ),
   );
 }
 
@@ -23,7 +25,7 @@ describe("App routing, filtering, pagination and details", () => {
 
   it("renders active tasks, paginates and filters by search and priority", async () => {
     const user = userEvent.setup();
-    mockFetchOnce(activeMockTasks);
+    mockFetch(activeMockTasks);
 
     render(
       <MemoryRouter initialEntries={["/"]}>
@@ -54,7 +56,7 @@ describe("App routing, filtering, pagination and details", () => {
 
   it("opens task details in Master-Detail, edits fields and closes on Escape", async () => {
     const user = userEvent.setup();
-    mockFetchOnce(activeMockTasks);
+    mockFetch(activeMockTasks);
 
     render(
       <MemoryRouter initialEntries={["/?page=1"]}>
@@ -89,7 +91,7 @@ describe("App routing, filtering, pagination and details", () => {
 
   it("adds a new task, toggles completion to archive and navigates to About", async () => {
     const user = userEvent.setup();
-    mockFetchOnce(activeMockTasks);
+    mockFetch(activeMockTasks);
 
     render(
       <MemoryRouter initialEntries={["/?page=1"]}>
@@ -121,7 +123,7 @@ describe("App routing, filtering, pagination and details", () => {
   });
 
   it("renders 404 page on unknown route and handles ?page=999", async () => {
-    mockFetchOnce(activeMockTasks);
+    mockFetch(activeMockTasks);
 
     const { unmount } = render(
       <MemoryRouter initialEntries={["/non-existent-page"]}>
@@ -132,7 +134,7 @@ describe("App routing, filtering, pagination and details", () => {
     expect(await screen.findByText(/404/i)).toBeInTheDocument();
     unmount();
 
-    mockFetchOnce(activeMockTasks);
+    mockFetch(activeMockTasks);
     render(
       <MemoryRouter initialEntries={["/?page=999"]}>
         <App />
@@ -143,7 +145,7 @@ describe("App routing, filtering, pagination and details", () => {
   });
 
   it("renders error message when API request fails", async () => {
-    mockFetchOnce(null, 500);
+    mockFetch(null, 500);
 
     render(
       <MemoryRouter initialEntries={["/"]}>
