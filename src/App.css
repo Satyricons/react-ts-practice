@@ -7,8 +7,6 @@ body {
 }
 
 #root {
-  width: 60%; /* Компактная ширина колонки задач */
-
   max-width: 100%;
   margin: 24px auto;
   padding: 20px;
@@ -33,7 +31,6 @@ nav a {
   text-decoration: none;
   color: #5e6c84;
   font-weight: 500;
-  padding: 6px 10px;
   border-radius: 6px;
 }
 
@@ -589,6 +586,79 @@ nav a.active {
 .buttonPaginated button:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Адаптив для узких экранов (до 600px) */
+@media (max-width: 600px) {
+  #root {
+    padding: 12px;
+  }
+
+  header {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  header nav {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filter_bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .filter_bar input[type="search"],
+  .filter_select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .tasks {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .task_option {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  /* На мобильном показываем открытую карточку редактирования СВЕРХУ над списком */
+  .master_detail {
+    flex-direction: column-reverse;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    margin: 0;
+  }
+
+  #root {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 12px;
+  }
+
+  .master_pane,
+  .tasks {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
 }
 
 /* ===== 404 ===== */
