@@ -2,11 +2,13 @@ import './App.css';
 import { useEffect, useState } from 'react';
 import { API_URL } from './constants/const';
 import type { Task } from './types/task';
-import { Route, Routes, Navigate } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 import { ArchivePage } from './components/ArchivePage';
 import { ActivePage } from './components/ActivePage';
 import { TaskDetailsPage } from './components/TaskDetailsPage';
 import { Layout } from './components/Layout';
+import { AboutPage } from './components/AboutPage';
+import NotFoundPage from './components/NotFoundPage';
 
 function App() {
 
@@ -53,14 +55,16 @@ function App() {
 
   return (
     <Routes>
-      
-      <Route element={<Layout completedTasks={completedTasks} tasks={tasks} setTasks={setTasks}/>}>
-        <Route path="/" element={<ActivePage activeTasks={activeTasks} setTasks={setTasks} />} />
-        <Route path="/archive" element={<ArchivePage completedTasks={completedTasks} setTasks={setTasks} />} />
-      </Route>
 
-      <Route path="/task/:id" element={<TaskDetailsPage tasks={tasks} setTasks={setTasks} />} />
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route element={<Layout completedTasks={completedTasks} tasks={tasks} setTasks={setTasks} />}>
+        <Route path="/" element={<ActivePage activeTasks={activeTasks} setTasks={setTasks} />}>
+          <Route path="task/:id" element={<TaskDetailsPage tasks={tasks} setTasks={setTasks} />} />
+        </Route>
+        <Route path="/archive" element={<ArchivePage completedTasks={completedTasks} setTasks={setTasks} />} />
+        <Route path="/about" element={<AboutPage />} />
+      </Route>
+      
+      <Route path="*" element={<NotFoundPage />} />
 
     </Routes>
   );

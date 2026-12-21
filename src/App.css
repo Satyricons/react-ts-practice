@@ -7,7 +7,8 @@ body {
 }
 
 #root {
-  width: 680px; /* Компактная ширина колонки задач */
+  width: 60%; /* Компактная ширина колонки задач */
+
   max-width: 100%;
   margin: 24px auto;
   padding: 20px;
@@ -423,5 +424,333 @@ nav a.active {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* Master-Detail контейнер */
+.master_detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Левая колонка со списком задач, фильтрами и пагинацией */
+.master_pane {
+  flex: 1;
+  min-width: 0; /* защищает flex-элемент от переполнения длинным текстом */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Правая панель деталей (рендерится через <Outlet /> при открытии /task/:id) */
+.master_detail > .editTask {
+  flex: 0 0 380px;
+  position: sticky;
+  top: 20px;
+  margin: 0;
+  animation: slideInDetail 0.2s ease-out;
+}
+
+@keyframes slideInDetail {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Адаптив для планшетов и мобильных экранов */
+@media (max-width: 820px) {
+  .master_detail {
+    flex-direction: column;
+  }
+
+  .master_detail > .editTask {
+    flex: 1 1 auto;
+    width: 100%;
+    position: static;
+  }
+}
+
+/* ===== Base ===== */
+.not-found {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+  color: #fff;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+/* ===== Звёзды ===== */
+.not-found__stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+    radial-gradient(2px 2px at 40px 70px, #fff, transparent),
+    radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+    radial-gradient(1px 1px at 130px 80px, #fff, transparent),
+    radial-gradient(2px 2px at 160px 120px, #fff, transparent),
+    radial-gradient(1px 1px at 200px 50px, #fff, transparent),
+    radial-gradient(2px 2px at 250px 150px, #fff, transparent),
+    radial-gradient(1px 1px at 300px 90px, #fff, transparent);
+  background-size: 350px 200px;
+  background-repeat: repeat;
+  opacity: 0.6;
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.3; }
+  to { opacity: 0.8; }
+}
+
+/* ===== Content ===== */
+.not-found__content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 640px;
+  width: 100%;
+}
+
+/* ===== Glitch 404 ===== */
+.not-found__glitch-wrapper {
+  transition: transform 0.3s ease-out;
+  will-change: transform;
+}
+
+.not-found__code {
+  position: relative;
+  font-size: clamp(6rem, 20vw, 12rem);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  margin: 0;
+  line-height: 1;
+  color: #fff;
+  text-shadow:
+    0 0 10px rgba(102, 126, 234, 0.8),
+    0 0 40px rgba(102, 126, 234, 0.5),
+    0 0 80px rgba(102, 126, 234, 0.3);
+  animation: float 6s ease-in-out infinite;
+}
+
+.not-found__code::before,
+.not-found__code::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.not-found__code::before {
+  color: #ff00de;
+  animation: glitch-1 2.5s infinite linear alternate-reverse;
+  clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+}
+
+.not-found__code::after {
+  color: #00fff9;
+  animation: glitch-2 3s infinite linear alternate-reverse;
+  clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+}
+
+@keyframes glitch-1 {
+  0% { transform: translate(0); }
+  20% { transform: translate(-3px, 2px); }
+  40% { transform: translate(-3px, -2px); }
+  60% { transform: translate(3px, 2px); }
+  80% { transform: translate(3px, -2px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes glitch-2 {
+  0% { transform: translate(0); }
+  20% { transform: translate(3px, -2px); }
+  40% { transform: translate(3px, 2px); }
+  60% { transform: translate(-3px, -2px); }
+  80% { transform: translate(-3px, 2px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* ===== Планета и спутник ===== */
+.not-found__astronaut {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: -10px auto 20px;
+}
+
+.not-found__planet {
+  position: absolute;
+  inset: 25px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #667eea, #764ba2 60%, #2d1b4e);
+  box-shadow:
+    0 0 30px rgba(102, 126, 234, 0.6),
+    inset -8px -8px 20px rgba(0, 0, 0, 0.5);
+  animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.not-found__orbit {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  animation: orbit 8s linear infinite;
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.not-found__satellite {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: #00fff9;
+  box-shadow: 0 0 12px #00fff9, 0 0 24px rgba(0, 255, 249, 0.5);
+}
+
+/* ===== Тексты ===== */
+.not-found__title {
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 700;
+  margin: 0 0 1rem;
+  background: linear-gradient(135deg, #fff, #a5b4fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.not-found__subtitle {
+  font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+  color: #9ca3af;
+  line-height: 1.6;
+  margin: 0 auto 2rem;
+  max-width: 460px;
+}
+
+/* ===== Кнопки ===== */
+.not-found__actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.not-found__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.8rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.2s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.not-found__btn:active {
+  transform: scale(0.96);
+}
+
+.not-found__btn--primary {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+}
+
+.not-found__btn--primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(102, 126, 234, 0.6);
+}
+
+.not-found__btn--ghost {
+  background: rgba(255, 255, 255, 0.06);
+  color: #e5e7eb;
+  border-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+}
+
+.not-found__btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-3px);
+}
+
+/* ===== Футер ===== */
+.not-found__footer {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.not-found__hint code {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  color: #a5b4fc;
+}
+
+/* ===== Адаптив ===== */
+@media (max-width: 480px) {
+  .not-found__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .not-found__btn {
+    justify-content: center;
+  }
+}
+
+/* ===== Уменьшение анимаций ===== */
+@media (prefers-reduced-motion: reduce) {
+  .not-found__stars,
+  .not-found__code,
+  .not-found__code::before,
+  .not-found__code::after,
+  .not-found__planet,
+  .not-found__orbit {
+    animation: none !important;
+  }
+
+  .not-found__glitch-wrapper {
+    transition: none;
   }
 }

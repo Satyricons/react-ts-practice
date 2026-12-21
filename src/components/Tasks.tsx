@@ -2,7 +2,7 @@ import { useState, type Dispatch, type SetStateAction } from "react";
 import type { Task } from "../types/task";
 import { useNavigate } from "react-router-dom";
 
-export function Tasks({ tasks, setTasks }: { tasks: Task[]; setTasks: Dispatch<SetStateAction<Task[]>> }) {
+export function Tasks({ tasks, setTasks, paginatedTasks }: { tasks: Task[]; setTasks: Dispatch<SetStateAction<Task[]>>, paginatedTasks: Task[] }) {
 
   const navigate = useNavigate();
   const [expandedId, setExpandedId] = useState<number | null>(null)
@@ -22,7 +22,6 @@ export function Tasks({ tasks, setTasks }: { tasks: Task[]; setTasks: Dispatch<S
 
   function handleToggleExpand(id: number) {
     setExpandedId(expandedId === id ? null : id)
-
   }
 
   return (
@@ -50,9 +49,9 @@ export function Tasks({ tasks, setTasks }: { tasks: Task[]; setTasks: Dispatch<S
 
           {expandedId === id && description && <div className="task_description">{description}</div>}
 
-
         </div>
       ))}
+      <p>Назад{'<- ->'}Вперед</p>
     </>
   );
 }

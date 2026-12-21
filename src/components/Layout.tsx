@@ -26,21 +26,24 @@ export function Layout({ completedTasks, tasks, setTasks }: { completedTasks: Ta
     }
     finally { setIsLoading(false) }
   }
-
+  
   if (isLoading) return <p className="empty_message">Загрузка данных шаблона на сервер</p>;
   if (error) return <p className="empty_message">Ошибка: {error}</p>;
+  
   return <>
+  
     <header>
       <nav>
+        <NavLink to="/about">О проекте</NavLink>
         <NavLink to="/" end>Активные задачи</NavLink>
         {completedTasks.length > 0 && <NavLink to="/archive">Архив</NavLink>}
       </nav>
-      <Count tasks={tasks} />
-      
+      <Count tasks={tasks} />      
       <button type="button" className="loadData" onClick={() => exportTasksToSheet(EXPORT_DATA)} title="Сохранить шаблон в таблицу">💾</button>
     </header>
+    
+    
     <Outlet />
-
   </>
 
 }
